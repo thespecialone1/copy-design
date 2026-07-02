@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Copy Design",
+  "version": "1.0.0",
+  "description": "Extract typography, colors, animations, and layout patterns from any webpage to design inspired websites.",
+  "permissions": ["activeTab", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "action": {},
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["iframe-ui.html", "iframe-ui.css", "iframe-ui.js", "config.js", "injected.js"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["compression.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
